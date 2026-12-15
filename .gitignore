@@ -155,3 +155,7 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# --- Project-specific ---
+# Full Spider download (only the committed subset lives outside raw/)
+data/spider/raw/
