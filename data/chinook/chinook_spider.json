@@ -1,0 +1,62 @@
+[
+  {
+    "question_id": "chinook-08",
+    "db_id": "Chinook_Sqlite",
+    "question": "What are the first and last names of customers from Japan?",
+    "query": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Japan'"
+  },
+  {
+    "question_id": "chinook-04",
+    "db_id": "Chinook_Sqlite",
+    "question": "Which countries appear on invoice billing addresses?",
+    "query": "SELECT DISTINCT BillingCountry FROM Invoice"
+  },
+  {
+    "question_id": "chinook-03",
+    "db_id": "Chinook_Sqlite",
+    "question": "What are the names and durations in milliseconds of the five longest tracks?",
+    "query": "SELECT Name, Milliseconds FROM Track ORDER BY Milliseconds DESC, TrackId ASC LIMIT 5"
+  },
+  {
+    "question_id": "chinook-09",
+    "db_id": "Chinook_Sqlite",
+    "question": "What are the names and durations in milliseconds of tracks that are longer than the average track duration?",
+    "query": "SELECT Name, Milliseconds FROM Track WHERE Milliseconds > (SELECT AVG(Milliseconds) FROM Track)"
+  },
+  {
+    "question_id": "chinook-06",
+    "db_id": "Chinook_Sqlite",
+    "question": "Which artists have no albums in the database? Show their names and album counts.",
+    "query": "SELECT R.Name, COUNT(A.AlbumId) FROM Artist AS R LEFT JOIN Album AS A ON R.ArtistId = A.ArtistId GROUP BY R.ArtistId, R.Name HAVING COUNT(A.AlbumId) = 0"
+  },
+  {
+    "question_id": "chinook-07",
+    "db_id": "Chinook_Sqlite",
+    "question": "Which billing countries have a total invoice amount greater than 100, and what is the total for each?",
+    "query": "SELECT BillingCountry, SUM(Total) FROM Invoice GROUP BY BillingCountry HAVING SUM(Total) > 100"
+  },
+  {
+    "question_id": "chinook-10",
+    "db_id": "Chinook_Sqlite",
+    "question": "Who are the top five artists?",
+    "query": "SELECT R.Name FROM Artist AS R JOIN Album AS A ON R.ArtistId = A.ArtistId JOIN Track AS T ON A.AlbumId = T.AlbumId JOIN InvoiceLine AS L ON T.TrackId = L.TrackId GROUP BY R.ArtistId, R.Name ORDER BY SUM(L.Quantity) DESC, R.ArtistId ASC LIMIT 5"
+  },
+  {
+    "question_id": "chinook-05",
+    "db_id": "Chinook_Sqlite",
+    "question": "Which albums by Iron Maiden have titles containing Live?",
+    "query": "SELECT A.Title FROM Album AS A JOIN Artist AS R ON A.ArtistId = R.ArtistId WHERE R.Name = 'Iron Maiden' AND A.Title LIKE '%Live%'"
+  },
+  {
+    "question_id": "chinook-01",
+    "db_id": "Chinook_Sqlite",
+    "question": "What are the first and last names of customers from Canada?",
+    "query": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Canada'"
+  },
+  {
+    "question_id": "chinook-02",
+    "db_id": "Chinook_Sqlite",
+    "question": "Which invoices were issued in 2012? Show the invoice ID and invoice date.",
+    "query": "SELECT InvoiceId, InvoiceDate FROM Invoice WHERE InvoiceDate >= '2012-01-01' AND InvoiceDate < '2013-01-01'"
+  }
+]
